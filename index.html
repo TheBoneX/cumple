@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Sorpresa 🎁</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            padding-top: 100px;
+            color: white;
+            overflow: hidden;
+        }
+
+```
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background-color: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #mensaje {
+        display: none;
+        margin-top: 30px;
+        font-size: 22px;
+        animation: aparecer 1s ease forwards;
+    }
+
+    #nota {
+        display: none;
+        font-size: 14px;
+        opacity: 0.8;
+        margin-top: 20px;
+        animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .corazon {
+        position: absolute;
+        font-size: 20px;
+        animation: subir 4s linear infinite;
+    }
+
+    @keyframes subir {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-800px);
+            opacity: 0;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+
+<h1>Para: Michelle 💖</h1>
+<h2>Tengo una sorpresa para ti 🎉</h2>
+
+<button onclick="mostrarTodo()">Haz clic aquí 💌</button>
+
+<div id="nota">
+    *disculpa si molesto, pero quería hacer esto… lo único que demoré y no lo pude terminar a la hora que era*
+</div>
+
+<div id="mensaje">
+    💖 Feliz cumpleaños 💖<br><br>
+    Solo quería hacer algo especial para ti 😊
+</div>
+
+<script>
+function mostrarTodo() {
+    document.getElementById("mensaje").style.display = "block";
+    document.getElementById("nota").style.display = "block";
+    crearCorazones();
+}
+
+function crearCorazones() {
+    setInterval(() => {
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "💖";
+        corazon.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
